@@ -1,291 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Yousef Massad | Full-Stack Developer</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yousef Massad — Full-stack developer</title>
+<meta name="description" content="Web and Android projects by Yousef Massad in Ramallah, Palestine. Explore Al Maher Carpentry, Mawid and Faheem.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#100f15;--ink:#faf7ef;--muted:#b7b5c2;--accent:#bfa6ff;--line:#ffffff26;color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;transition:.3s}
+button{cursor:pointer;background:none;border:none;font:inherit}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #fa9;outline-offset:5px}
+.wrap{width:min(88%,1380px);margin:auto}
+header,nav,.row,.actions,footer,.label{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{height:94px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo{font:bold 30px Arial;letter-spacing:-4px}
+.logo span,em{color:var(--accent)}
+nav{gap:3vw;font-size:15px}
+.pill,.primary{border:1px solid #ffffff54;border-radius:40px;padding:12px 22px;display:inline-flex;gap:22px;align-items:center;font-weight:500}
+.primary,.pill:hover{background:var(--ink);color:var(--bg)}
+.primary:hover{background:var(--accent);color:var(--bg);transform:translateY(-4px)}
+b{display:inline-block;transition:.35s}
+a:hover b{transform:translate(3px,-3px)}
+.hero{min-height:clamp(600px,calc(100svh - 176px),920px);display:flex;align-items:center;position:relative;isolation:isolate;padding:65px 0}
+.art{position:absolute;right:-6%;width:62%;aspect-ratio:1;z-index:-1;background:radial-gradient(ellipse,#604a9536,transparent 69%);pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.label,small,.meta,.tags{font:12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.11em}
+.label{justify-content:start;gap:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #bfa6ff22}}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(90px,11.7vw,186px);line-height:.85;letter-spacing:-.085em;margin:32px 0;font-weight:550}
+em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em}
+h1 em{display:block;font-size:1.08em}
+.intro{animation:rise .95s both}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}}
+p{color:var(--muted);max-width:42ch;font-size:clamp(17px,1.35vw,21px)}
+.intro p{max-width:36ch}
+.actions{justify-content:start;margin-top:32px}
+.meta{border-block:1px solid var(--line);padding:20px 0;color:var(--muted)}
+#motion{display:flex;align-items:center;gap:10px;padding:4px;letter-spacing:inherit;text-transform:inherit}
+#motion:before{content:'Ⅱ';color:var(--accent);font-weight:bold}
+.paused #motion:before{content:'▷'}
+section:not(.hero),#contact{padding:110px 0 60px}
+h2{font-size:clamp(54px,7vw,112px);line-height:1;letter-spacing:-.07em;font-weight:500;margin:20px 0 55px}
+article{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:7%;padding:42px 0;border-top:1px solid var(--line)}
+small{color:var(--accent)}
+h3{font-size:clamp(36px,4vw,70px);letter-spacing:-.06em;line-height:1.03;margin:18px 0;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 35px;font-size:11px}
+.tags span{border:1px solid var(--line);border-radius:30px;padding:6px 12px}
+.poster{aspect-ratio:1.45;display:grid;place-items:center;overflow:hidden;border-radius:20px;position:relative;perspective:800px;container-type:inline-size}
+.poster>*{grid-area:1/1;transition:transform .7s}
+.poster:hover>*{transform:scale(1.09) rotate(0deg)}
+.wood{background:repeating-radial-gradient(ellipse at 20% 140%,#92573544 0 1px,transparent 2px 9px),linear-gradient(125deg,#ffdbac,#bc7951);color:#4e2819}
+.wood svg{width:42%;filter:drop-shadow(0 12px 6px #56270f38);transform:rotate(-9deg)}
+.mint{background:linear-gradient(130deg,#baf9da,#5fc2b9);color:#143a39}
+.calendar{background:#fffff4;padding:5cqw;border-radius:4cqw;width:54%;font-size:4cqw;box-shadow:0 4cqw 6cqw #17564c44;transform:rotate(-9deg)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw;margin-top:3cqw;font:3cqw/2 Arial;text-align:center}
+.days span:nth-child(8){background:#127368;color:white;border-radius:50%;animation:beat 2s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.blue{background:radial-gradient(circle at 75% 30%,#aca4ff,#5265de)}
+.book{display:flex;transform:rotate(10deg);filter:drop-shadow(0 4cqw 3cqw #1c216368)}
+.book i{background:linear-gradient(90deg,#fff,#e1deff);width:27cqw;height:36cqw;border-radius:2cqw 6cqw 0 1cqw;transform:skewY(10deg);border-bottom:1.5cqw solid #282d76;position:relative}
+.book i:last-child{transform:scaleX(-1) skewY(10deg)}
+.book i:before{content:'';position:absolute;inset:23% 16%;background:repeating-linear-gradient(#aca9db 0 1cqw,transparent 1cqw 4cqw)}
+.book:after{content:'✦';position:absolute;right:-10%;top:-45%;font-size:15cqw;color:#fff5a0;animation:beat 2s infinite}
+#about,#contact,footer{border-top:1px solid var(--line)}
+#about p{max-width:50ch;font-size:clamp(21px,2.3vw,36px)}
+#contact h2{font-size:clamp(58px,10vw,152px)}
+footer{padding:28px 0;flex-wrap:wrap;font-size:14px}
+.reveal{animation:rise .8s both}
+.paused *{animation:none!important;transition:none!important}
+html.paused{scroll-behavior:auto}
+dialog{background:#251d19;color:#fff;border:1px solid #977457;border-radius:22px;width:min(92%,440px);padding:28px}
+dialog::backdrop{background:#000a}
+#sample{height:180px;border-radius:12px;margin:22px 0;background:repeating-radial-gradient(ellipse at 20% 240%,transparent 0 6px,#35180036 7px 8px),#a36b46}
+[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:760px){
+header{height:74px}nav{gap:16px;font-size:14px}.pill{padding:10px 15px;gap:8px}.hero{display:block;padding:52px 0 0;min-height:0}
+h1{font-size:22vw;margin:24px 0}.art{position:relative;width:106%;right:3%;margin:-4% 0}
+article{display:block}.poster{margin-bottom:28px}.actions{gap:18px;font-size:15px}
+.meta{font-size:10px;gap:6px}.meta time{display:none}
+section:not(.hero),#contact{padding:70px 0 35px}h2{margin-bottom:32px}
+footer{gap:16px}.label{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:390px){.primary{padding:12px 14px;gap:10px;font-size:14px}.meta{letter-spacing:0}.row{gap:10px}}
+</style>
 </head>
-
-<body>
-
-    <!-- Navigation -->
-<header class="navbar">
-
-    <a href="index.html" class="logo">
-        YM<span>.</span>
-    </a>
-
-    <div class="nav-actions">
-
-        <button class="theme-button" id="themeButton" aria-label="Toggle dark mode">
-            ☾
-        </button>
-
-        <button class="menu-button" id="menuButton">
-            ☰
-        </button>
-
-    </div>
-
-    <nav id="navMenu">
-
-        <a href="index.html" class="active">
-            Home
-        </a>
-
-        <a href="projects.html">
-            Projects
-        </a>
-
-        <a href="contact.html">
-            Contact
-        </a>
-
-    </nav>
-
-</header>
-
-
-
-
-    <main>
-
-        <!-- Hero Section -->
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <p class="eyebrow">
-                    FULL-STACK WEB DEVELOPER
-                </p>
-
-                <h1>
-                    Building digital experiences that
-                    <span>actually work.</span>
-                </h1>
-
-                <p class="hero-text">
-                    I'm Yousef Massad, a developer focused on creating
-                    clean, responsive and interactive web and mobile
-                    applications.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="projects.html" class="button primary">
-                        View My Projects
-                    </a>
-
-                    <a href="contact.html" class="button secondary">
-                        Contact Me
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Code Card -->
-            <div class="hero-card">
-
-                <div class="window-top">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-
-                <div class="code-content">
-
-                    <p>
-                        <span class="code-purple">const</span>
-                        developer =
-                    </p>
-
-                    <p class="code-indent">
-                        {
-                    </p>
-
-                    <p class="code-indent">
-                        name:
-                        <span class="code-green">
-                            "Yousef Massad"
-                        </span>,
-                    </p>
-
-                    <p class="code-indent">
-                        role:
-                        <span class="code-green">
-                            "Full-Stack Developer"
-                        </span>,
-                    </p>
-
-                    <p class="code-indent">
-                        passion:
-                        <span class="code-green">
-                            "Building"
-                        </span>
-                    </p>
-
-                    <p class="code-indent">
-                        };
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Skills Section -->
-        <section class="skills section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">
-                    TECHNOLOGIES
-                </p>
-
-                <h2>
-                    Tools I work with
-                </h2>
-
-            </div>
-
-
-            <div class="skills-grid">
-
-                <article class="skill-card">
-                    <span>01</span>
-                    <h3>HTML</h3>
-                    <p>
-                        Creating structured and semantic web pages.
-                    </p>
-                </article>
-
-
-                <article class="skill-card">
-                    <span>02</span>
-                    <h3>CSS</h3>
-                    <p>
-                        Designing responsive and modern interfaces.
-                    </p>
-                </article>
-
-
-                <article class="skill-card">
-                    <span>03</span>
-                    <h3>JavaScript</h3>
-                    <p>
-                        Adding interaction and dynamic behavior.
-                    </p>
-                </article>
-
-
-                <article class="skill-card">
-                    <span>04</span>
-                    <h3>MySQL</h3>
-                    <p>
-                        Working with databases and structured data.
-                    </p>
-                </article>
-
-
-                <article class="skill-card">
-                    <span>05</span>
-                    <h3>Kotlin</h3>
-                    <p>
-                        Developing Android applications.
-                    </p>
-                </article>
-
-
-                <article class="skill-card">
-                    <span>06</span>
-                    <h3>XML</h3>
-                    <p>
-                        Creating structured Android user interfaces.
-                    </p>
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- About Section -->
-        <section class="highlight section">
-
-            <div>
-
-                <p class="eyebrow">
-                    ABOUT ME
-                </p>
-
-                <h2>
-                    From ideas to
-                    working applications.
-                </h2>
-
-            </div>
-
-            <div>
-
-                <p>
-                    I enjoy turning ideas into practical digital
-                    experiences. My development journey includes
-                    both web development and Android application
-                    development.
-                </p>
-
-                <p>
-                    I'm currently developing my full-stack skills
-                    while building real projects and improving my
-                    problem-solving abilities.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer>
-
-        <p>
-            © 2026 Yousef Massad.
-            Built with HTML, CSS & JavaScript.
-        </p>
-
-        <div>
-
-            <a href="https://github.com/Yousef-massad" target="_blank">
-                GitHub
-            </a>
-
-            <a href="https://www.linkedin.com/in/yousef-massad-a044913bb/"
-                target="_blank">
-                LinkedIn
-            </a>
-
-            <a href="mailto:yousef.d.massad@gmail.com">
-                Email
-            </a>
-
-        </div>
-
-    </footer>
-
-
-    <script src="script.js"></script>
-
+<body id="top">
+<div class="wrap">
+<header><a class="logo" href="#top" aria-label="Yousef Massad home">YM<span>.</span></a>
+<nav><a href="#projects">Work</a><a href="#about">About</a><a class="pill" href="#contact">Contact <b>↗</b></a></nav></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="label"><i class="dot"></i>Full-stack developer</div>
+<h1>Yousef <em>Massad</em></h1>
+<p>I build web and Android apps in Ramallah, Palestine, from the database to the last interaction.</p>
+<div class="actions"><a class="primary" href="#projects">View work <b>↓</b></a><a href="https://github.com/Yousef-massad">GitHub <b>↗</b></a></div>
+</div>
+<div class="art" aria-hidden="true"><canvas></canvas></div>
+</section>
+<div class="row meta"><a href="#projects">↓ &nbsp; Selected work (03)</a><time></time><button id="motion">Pause motion</button></div>
+<section id="projects"><small>01 / Portfolio</small><h2>Selected <em>work</em></h2>
+<article>
+<div class="poster wood" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="11"><path d="M22 69 100 24 178 69V148L100 190 22 148Z M22 69 100 114 178 69 M100 114V190 M48 162V111L74 126V175 M126 176V126L152 111V162 M48 55 100 85 152 55 M74 40 100 55 126 40"/></svg></div>
+<div><small>01 / Android</small><h3>Al Maher Carpentry</h3><p>I built a native Android interface for a local carpentry business using Kotlin for the app logic and XML for the screens.</p>
+<div class="tags"><span>Kotlin</span><span>XML</span></div><button class="pill" id="preview">Concept preview <b>↗</b></button></div></article>
+<article>
+<div class="poster mint" aria-hidden="true"><div class="calendar">Mawid<div class="days"><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span></div></div></div>
+<div><small>02 / Booking platform</small><h3>Mawid</h3><p>Finding a service is the first step to booking it. On Mawid, people can describe what they need, search with AI and book an appointment.</p>
+<div class="tags"><span>Python</span><span>Gemini</span></div><a class="pill" href="https://yousefmassad.pythonanywhere.com/" target="_blank" rel="noopener">Visit Mawid <b>↗</b></a></div></article>
+<article>
+<div class="poster blue" aria-hidden="true"><div class="book"><i></i><i></i></div></div>
+<div><small>03 / Learning platform</small><h3>Faheem</h3><p>Our team built a study platform where students explore course material with an AI tutor, take assessments and track progress alongside their teachers.</p>
+<div class="tags"><span>Spring Boot</span><span>MySQL</span><span>Chart.js</span></div><a class="pill" href="https://faheem-no2a.onrender.com/" target="_blank" rel="noopener">Visit Faheem <b>↗</b></a></div></article>
+</section>
+<section id="about"><small>02 / About</small><h2>Behind the <em>code</em></h2>
+<p>I’m Yousef, a full-stack developer based in Ramallah. My favorite part of a project is following one action all the way through an app. When a student finishes a quiz, how does that score get from their screen to the teacher’s dashboard?</p>
+<div class="tags"><span>Java</span><span>Spring Boot</span><span>Python</span><span>MySQL</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Kotlin</span><span>XML</span></div></section>
+</main>
+<div id="contact"><small>03 / Contact</small><h2>Let’s <em>talk.</em></h2>
+<a class="primary" href="mailto:yousef.d.massad@gmail.com">yousef.d.massad@gmail.com <b>↗</b></a></div>
+<footer><a href="https://www.linkedin.com/in/yousef-massad-a044913bb/">LinkedIn ↗</a><a href="https://github.com/Yousef-massad">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+</div>
+<dialog aria-label="Wood finish concept"><div class="row"><small>Al Maher / Concept</small><button aria-label="Close">✕</button></div><h3>Choose a finish</h3><div id="sample"></div><div class="row"><button data-color="#a36b46" aria-pressed="true">Teak</button><button data-color="#653f30">Walnut</button><button data-color="#e6bc88">Oak</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const dialog=$('dialog');
+$('#preview').onclick=()=>dialog.showModal();
+$('dialog button').onclick=()=>dialog.close();
+document.querySelectorAll('[data-color]').forEach(btn=>btn.onclick=()=>{
+  $('#sample').style.backgroundColor=btn.dataset.color;
+  $('[aria-pressed=true]').setAttribute('aria-pressed','false');
+  btn.setAttribute('aria-pressed','true');
+});
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hebron',hour:'2-digit',minute:'2-digit'});
+function tick(){ $('time').textContent='Ramallah / '+clock.format(new Date()) }
+tick();
+setInterval(tick,15000);
+const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){
+    entry.target.classList.add('reveal');
+    reveal.unobserve(entry.target);
+  }
+}));
+document.querySelectorAll('article,h2').forEach(el=>reveal.observe(el));
+
+// Project a braided trefoil from back to front, one cross-section at a time.
+const canvas=$('canvas'),ctx=canvas.getContext('2d');
+const {sin,cos,PI}=Math;
+const rings=Array.from({length:280},(_,i)=>{
+  const t=i*PI/140, a=2*t, b=3*t;
+  return Array.from({length:56},(_,j)=>{
+    const u=j*PI/28+b, radius=2+.86*cos(b)+.82*cos(u);
+    return [radius*cos(a),radius*sin(a),1.18*sin(b)+.82*sin(u)];
+  });
+});
+let phase=0,x=0,y=0,tx=0,ty=0;
+$('.hero').onpointermove=e=>{
+  tx=e.clientX/innerWidth-.5;
+  ty=e.clientY/innerHeight-.5;
+};
+function draw(){
+  const size=canvas.width;
+
+  ctx.setTransform(size/8.5,0,0,size/8.5,size/2,size/2);
+  ctx.clearRect(-5,-5,10,10);
+  x+=(tx-x)*.06;
+  y+=(ty-y)*.06;
+  const spin=phase+.35+x*.6, tilt=.49+.32*sin(phase*2)+y*.6;
+  const c=cos(spin),s=sin(spin),v=cos(tilt),w=sin(tilt);
+  const points=rings.map(r=>r.map(([a,b,d])=>{
+    const f=a*s+b*c;
+    return [a*c-b*s,f*v-d*w,d*v+f*w];
+  }));
+  const order=points.map((r,i)=>[i,r[0][2]+r[28][2]]).sort((a,b)=>a[1]-b[1]);
+  ctx.lineCap='round';
+  ctx.lineWidth=.013;
+  for(const [i,z] of order){
+    const next=points[(i+1)%points.length];
+    const light=53+z*5+9*sin(i*.09+phase*4);
+    for(let k=0;k<4;k++){
+      ctx.strokeStyle='hsla('+(251+k*10+z*2)+',100%,'+(light+k*6)+'%,.78)';
+      ctx.beginPath();
+      for(let j=k;j<56;j+=4){
+        const p=points[i][j],q=next[j];
+        ctx.moveTo(p[0],p[1]);
+        ctx.lineTo(q[0],q[1]);
+      }
+      ctx.stroke();
+    }
+  }
+}
+new ResizeObserver(()=>{
+  canvas.width=canvas.height=Math.min(1500,Math.round(canvas.clientWidth*devicePixelRatio));
+  draw();
+}).observe(canvas);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches, visible=false,last=0,frame;
+function animate(now){
+  if(now-last>32){
+    phase+=Math.min(50,now-last)*.00018;
+    last=now;
+    draw();
+  }
+  frame=requestAnimationFrame(animate);
+}
+function sync(){
+  cancelAnimationFrame(frame);
+  document.documentElement.classList.toggle('paused',paused);
+  $('#motion').textContent=paused?'Play motion':'Pause motion';
+  if(!paused&&visible)frame=requestAnimationFrame(animate);
+}
+$('#motion').onclick=()=>{paused=!paused;sync()};
+reduced.onchange=e=>{paused=e.matches;sync()};
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
+sync();
+</script>
 </body>
-
 </html>
-
